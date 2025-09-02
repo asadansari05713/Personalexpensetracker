@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Expense Tracker Pro{% endblock %}
+
+{% block content %}
+<div id="main-content" class="main-content analytics-page">
+    <header class="premium-header">
+        <div class="header-container">
+            <div class="brand-section">
+                <div class="brand-logo-premium">
+                    <div class="logo-icon-glow">
+                        <div class="logo-glow-effect"></div>
+                        <i class="bi bi-pie-chart"></i>
+                    </div>
+                    <div class="brand-text-premium">
+                        <h1 class="brand-title-gradient">Analytics</h1>
+                        <span class="brand-subtitle-premium">Insights & Trends</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <a href="{{ url_for('dashboard') }}" class="back-to-dashboard-btn-header">
+                    <i class="bi bi-arrow-left"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="smart-search-card mb-4">
+        <div class="smart-search-header">
+            <div class="search-header-content">
+                <div class="search-title-section">
+                    <div class="search-icon-wrapper">
+                        <i class="bi bi-activity"></i>
+                    </div>
+                    <div class="search-title">
+                        <h5 class="mb-0">Spending Analytics</h5>
+                        <p class="search-subtitle mb-0">Category breakdown, time-based trends, and predictions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="smart-search-body">
+            <div class="analytics-grid">
+                <div class="chart-card top-chart">
+                    <div class="chart-card-header">Category-wise Spending</div>
+                    <div class="chart-card-body">
+                        <canvas id="categoryPie"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card top-chart">
+                    <div class="chart-card-header">Weekly/Monthly Overview</div>
+                    <div class="chart-card-body">
+                        <canvas id="periodBar"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-card-header">Spending Trend</div>
+                    <div class="chart-card-body">
+                        <canvas id="trendLine"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-card-header">Predicted Spending</div>
+                    <div class="chart-card-body">
+                        <canvas id="predictionLine"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}
+
+

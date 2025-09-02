@@ -1,0 +1,984 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Expense Tracker Pro{% endblock %}
+
+{% block content %}
+<!-- Main Dashboard Content -->
+<div id="main-content" class="main-content">
+    <!-- Modern Professional Header -->
+    <header class="premium-header">
+        <div class="header-container">
+            <!-- Premium Brand Section with Glowing Logo -->
+            <div class="brand-section">
+                <div class="brand-logo-premium">
+                    <div class="logo-icon-glow">
+                        <div class="logo-glow-effect"></div>
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div class="brand-text-premium">
+                        <h1 class="brand-title-gradient">Expense Tracker</h1>
+                        <span class="brand-subtitle-premium">Pro</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Premium Profile Card -->
+            <div class="profile-section">
+                <div class="profile-card-premium" id="profile-trigger">
+                    <div class="profile-avatar-wrapper">
+                        <div class="avatar-glow-border"></div>
+                        {% if session.user_avatar %}
+                        <img src="{{ url_for('static', filename=session.user_avatar) }}" id="navAvatarImg" alt="Avatar" class="profile-avatar">
+                        {% else %}
+                        <i class="bi bi-person-circle" id="navAvatarIcon"></i>
+                        {% endif %}
+                    </div>
+                    <span class="profile-username" id="user-name">{{ session.user_name }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modern Navigation Buttons -->
+    <div class="modern-nav-buttons-container">
+        <div class="modern-nav-buttons-grid">
+            <div class="modern-nav-button" id="calculator-trigger">
+                <div class="button-content">
+                    <div class="button-icon">
+                        <i class="bi bi-calculator"></i>
+                    </div>
+                    <span class="button-label">Calculator</span>
+                </div>
+            </div>
+            
+            <div class="modern-nav-button" id="currency-trigger" onclick="openCurrencyConverterModal()">
+                <div class="button-content">
+                    <div class="button-icon">
+                        <i class="bi bi-currency-exchange"></i>
+                    </div>
+                    <span class="button-label" id="current-currency">INR</span>
+                </div>
+            </div>
+            
+            <div class="modern-nav-button" id="budget-trigger" onclick="openBudgetModal()">
+                <div class="button-content">
+                    <div class="button-icon">
+                        <i class="bi bi-gear"></i>
+                    </div>
+                    <span class="button-label">Budget</span>
+                </div>
+            </div>
+
+            <div class="modern-nav-button" onclick="window.location.href='{{ url_for('analytics') }}'">
+                <div class="button-content">
+                    <div class="button-icon">
+                        <i class="bi bi-pie-chart"></i>
+                    </div>
+                    <span class="button-label">Analytics</span>
+                </div>
+            </div>
+
+            <div class="modern-nav-button" onclick="window.location.href='{{ url_for('goals') }}'">
+                <div class="button-content">
+                    <div class="button-icon">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <span class="button-label">Goals</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorModal" class="calculator-modal-overlay" style="display: none;">
+        <div class="calculator-modal">
+            <!-- Close Button -->
+            <button class="calculator-close-btn" onclick="window.calculator.closeModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="calculator-container">
+                <!-- Calculator Display -->
+                <div class="calculator-display">
+                    <div class="calculator-expression" id="calcExpression">0</div>
+                    <div class="calculator-result" id="calcResult">0</div>
+                </div>
+                
+                <!-- Calculator Buttons -->
+                <div class="calculator-buttons">
+                    <div class="calculator-row">
+                        <button class="calc-btn calc-btn-function" data-action="clear">AC</button>
+                        <button class="calc-btn calc-btn-function" data-action="delete">DEL</button>
+                        <button class="calc-btn calc-btn-function" data-action="percent">%</button>
+                        <button class="calc-btn calc-btn-operator" data-action="operator" data-value="÷">÷</button>
+                    </div>
+                    <div class="calculator-row">
+                        <button class="calc-btn calc-btn-number" data-value="7">7</button>
+                        <button class="calc-btn calc-btn-number" data-value="8">8</button>
+                        <button class="calc-btn calc-btn-number" data-value="9">9</button>
+                        <button class="calc-btn calc-btn-operator" data-action="operator" data-value="×">×</button>
+                    </div>
+                    <div class="calculator-row">
+                        <button class="calc-btn calc-btn-number" data-value="4">4</button>
+                        <button class="calc-btn calc-btn-number" data-value="5">5</button>
+                        <button class="calc-btn calc-btn-number" data-value="6">6</button>
+                        <button class="calc-btn calc-btn-operator" data-action="operator" data-value="−">−</button>
+                    </div>
+                    <div class="calculator-row">
+                        <button class="calc-btn calc-btn-number" data-value="1">1</button>
+                        <button class="calc-btn calc-btn-number" data-value="2">2</button>
+                        <button class="calc-btn calc-btn-number" data-value="3">3</button>
+                        <button class="calc-btn calc-btn-operator" data-action="operator" data-value="+">+</button>
+                    </div>
+                    <div class="calculator-row">
+                        <button class="calc-btn calc-btn-number calc-btn-zero" data-value="0">0</button>
+                        <button class="calc-btn calc-btn-number" data-value=".">.</button>
+                        <button class="calc-btn calc-btn-equals" data-action="equals">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Currency Converter Modal -->
+    <div id="currencyConverterModal" class="currency-converter-modal-overlay" style="display: none;">
+        <div class="currency-converter-modal">
+            <!-- Close Button -->
+            <button class="currency-converter-close-btn" onclick="closeCurrencyConverterModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="currency-converter-container">
+                <!-- Header Section -->
+                <div class="currency-converter-header">
+                    <h2 class="currency-converter-title">Currency Converter</h2>
+                    <p class="currency-converter-subtitle">Convert between different currencies</p>
+                </div>
+                
+                <!-- Input Fields Section -->
+                <div class="currency-converter-row">
+                    <div class="currency-converter-field">
+                        <label class="currency-converter-label">FROM CURRENCY</label>
+                        <div class="currency-converter-input-wrapper">
+                            <select class="currency-converter-select" id="fromCurrency">
+                                <option value="INR" selected>🇮🇳 INR</option>
+                                <option value="USD">🇺🇸 USD</option>
+                                <option value="EUR">🇪🇺 EUR</option>
+                                <option value="GBP">🇬🇧 GBP</option>
+                                <option value="JPY">🇯🇵 JPY</option>
+                                <option value="CAD">🇨🇦 CAD</option>
+                                <option value="AUD">🇦🇺 AUD</option>
+                                <option value="CHF">🇨🇭 CHF</option>
+                                <option value="CNY">🇨🇳 CNY</option>
+                                <option value="BRL">🇧🇷 BRL</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="currency-converter-field">
+                        <label class="currency-converter-label">AMOUNT</label>
+                        <div class="currency-converter-input-wrapper">
+                            <input type="number" class="currency-converter-input" id="fromAmount" value="1" min="0" step="0.01">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Swap Button -->
+                <div class="currency-converter-swap">
+                    <button class="currency-converter-swap-btn" onclick="swapCurrencies()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 16V4M7 4L3 8M7 4L11 8"/>
+                            <path d="M17 8V20M17 20L21 16M17 20L13 16"/>
+                        </svg>
+                        <span>Swap</span>
+                    </button>
+                </div>
+                
+                <!-- Output Fields Section -->
+                <div class="currency-converter-row">
+                    <div class="currency-converter-field">
+                        <label class="currency-converter-label">TO CURRENCY</label>
+                        <div class="currency-converter-input-wrapper">
+                            <select class="currency-converter-select" id="toCurrency">
+                                <option value="USD" selected>🇺🇸 USD</option>
+                                <option value="INR">🇮🇳 INR</option>
+                                <option value="EUR">🇪🇺 EUR</option>
+                                <option value="GBP">🇬🇧 GBP</option>
+                                <option value="JPY">🇯🇵 JPY</option>
+                                <option value="CAD">🇨🇦 CAD</option>
+                                <option value="AUD">🇦🇺 AUD</option>
+                                <option value="CHF">🇨🇭 CHF</option>
+                                <option value="CNY">🇨🇳 CNY</option>
+                                <option value="BRL">🇧🇷 BRL</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="currency-converter-field">
+                        <label class="currency-converter-label">CONVERTED AMOUNT</label>
+                        <div class="currency-converter-input-wrapper">
+                            <input type="text" class="currency-converter-input" id="toAmount" placeholder="Converted amount" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conversion Info -->
+                <div class="currency-converter-info">
+                    <p class="currency-converter-rate" id="conversionRate">1 INR = 0.0120 USD</p>
+                    <p class="currency-converter-update" id="lastUpdated">Last updated: 09:23:40</p>
+                </div>
+                
+                <!-- Action Button -->
+                <div class="currency-converter-action">
+                    <button class="currency-converter-convert-btn" onclick="performConversion()">
+                        Convert
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <!-- Financial Dashboard - Smart Search Style Design -->
+            <div class="smart-search-card mb-4">
+                <div class="smart-search-header">
+                    <div class="search-header-content">
+                        <div class="search-title-section">
+                            <div class="search-icon-wrapper">
+                                <i class="bi bi-speedometer2"></i>
+                            </div>
+                            <div class="search-title">
+                                <h5 class="mb-0">Financial Dashboard</h5>
+                                <p class="search-subtitle mb-0">Monitor Your Spending Pattern and Achieve Financial Goals</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-actions-modern">
+                            <button class="add-expense-btn-modern" id="add-expense-btn">
+                                <i class="bi bi-plus-lg"></i>
+                                <span>Add Expense</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="smart-search-body">
+                    <!-- Enhanced Summary Cards -->
+                    <div class="row mb-4">
+                        <div class="col-xl-3 col-md-6 mb-3">
+                            <div class="summary-card-enhanced total-expenses-card">
+                                <div class="card-glow"></div>
+                                <div class="summary-card-header">
+                                    <div class="summary-icon-wrapper">
+                                        <div class="icon-background"></div>
+                                        <i class="bi bi-cash-stack"></i>
+                                    </div>
+                                    <div class="summary-card-content">
+                                        <h6 class="summary-label">Total Expenses</h6>
+                                        <h4 class="summary-value" id="total-expenses">₹0.00</h4>
+                                        <div class="summary-change">
+                                            <i class="bi bi-arrow-up-right text-success"></i>
+                                            <span class="change-text">This month</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="summary-card-footer">
+                                    <div class="summary-trend">
+                                        <div class="trend-indicator positive">
+                                            <i class="bi bi-graph-up-arrow"></i>
+                                            <span>Total spending</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6 mb-3">
+                            <div class="summary-card-enhanced budget-remaining-card">
+                                <div class="card-glow"></div>
+                                <div class="summary-card-header">
+                                    <div class="summary-icon-wrapper">
+                                        <div class="icon-background"></div>
+                                        <i class="bi bi-piggy-bank"></i>
+                                    </div>
+                                    <div class="summary-card-content">
+                                        <h6 class="summary-label">Budget Remaining</h6>
+                                        <h4 class="summary-value" id="budget-remaining">₹1000.00</h4>
+                                        <div class="budget-status">
+                                            <span class="budget-percentage" id="budget-percentage">0%</span>
+                                            <span class="budget-label">used</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="summary-card-footer">
+                                    <div class="trend-indicator">
+                                        <i class="bi bi-piggy-bank"></i>
+                                        <span>Budget utilization</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6 mb-3">
+                            <div class="summary-card-enhanced highest-spending-card">
+                                <div class="card-glow"></div>
+                                <div class="summary-card-header">
+                                    <div class="summary-icon-wrapper">
+                                        <div class="icon-background"></div>
+                                        <i class="bi bi-graph-up"></i>
+                                    </div>
+                                    <div class="summary-card-content">
+                                        <h6 class="summary-label">Highest Spending</h6>
+                                        <h4 class="summary-value" id="highest-category">-</h4>
+                                        <div class="category-info">
+                                            <span class="category-name">Category</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="summary-card-footer">
+                                    <div class="summary-trend">
+                                        <div class="trend-indicator">
+                                            <i class="bi bi-trophy"></i>
+                                            <span>Top category</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xl-3 col-md-6 mb-3">
+                            <div class="summary-card-enhanced monthly-avg-card">
+                                <div class="card-glow"></div>
+                                <div class="summary-card-header">
+                                    <div class="summary-icon-wrapper">
+                                        <div class="icon-background"></div>
+                                        <i class="bi bi-calculator"></i>
+                                    </div>
+                                    <div class="summary-card-content">
+                                        <h6 class="summary-label">Monthly Average</h6>
+                                        <h4 class="summary-value" id="monthly-avg">₹0.00</h4>
+                                        <div class="monthly-trend">
+                                            <i class="bi bi-calendar-month"></i>
+                                            <span>Per month</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="summary-card-footer">
+                                    <div class="summary-trend">
+                                        <div class="trend-indicator">
+                                            <i class="bi bi-calculator"></i>
+                                            <span>Average spending</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Smart Insights Section -->
+        <div class="smart-search-card smart-insights-section mb-4">
+            <div class="smart-search-header smart-insights-header">
+                <div class="search-header-content">
+                    <div class="search-title-section">
+                        <div class="search-icon-wrapper">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+                        <div class="search-title">
+                            <h5 class="mb-0">Smart Insights</h5>
+                            <p class="search-subtitle mb-0">AI-powered recommendations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="smart-search-body">
+                <div class="insights-content-horizontal">
+                    <div class="insight-item-horizontal">
+                        <div class="insight-icon positive">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div class="insight-text">
+                            <h6>Great Progress!</h6>
+                            <p>You're 15% under budget this month</p>
+                        </div>
+                    </div>
+                    <div class="insight-item-horizontal">
+                        <div class="insight-icon warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div class="insight-text">
+                            <h6>Spending Alert</h6>
+                            <p>Food expenses increased by 25%</p>
+                        </div>
+                    </div>
+                    <div class="insight-item-horizontal">
+                        <div class="insight-icon info">
+                            <i class="bi bi-info-circle"></i>
+                        </div>
+                        <div class="insight-text">
+                            <h6>Savings Tip</h6>
+                            <p>Consider setting up automatic transfers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Recent Expenses Table -->
+        <div class="expense-records-card">
+            <div class="expense-records-header">
+                <div class="expense-records-content">
+                    <div class="expense-records-title-section">
+                        <div class="expense-records-icon-wrapper">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                        <div class="expense-records-title">
+                            <h5 class="mb-0">Recent Expenses</h5>
+                            <p class="expense-records-subtitle mb-0">Latest expense transactions</p>
+                        </div>
+                    </div>
+                    <div class="expense-records-actions">
+                        <a href="{{ url_for('transactions') }}" class="btn btn-primary me-2" type="button" id="view-all-transactions-btn">
+                            <i class="bi bi-list-ul me-1"></i>View All Transactions
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+
+            
+            <div class="expense-records-body">
+                <div class="table-responsive">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>TIME</th>
+                                <th>CATEGORY</th>
+                                <th>AMOUNT</th>
+                                <th>NOTES</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenses-list">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                    No expenses found
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modern Dark-Themed Add/Edit Expense Modal -->
+<div id="expenseModal" class="expense-modal-overlay" style="display: none;">
+    <div class="expense-modal">
+        <!-- Close Button -->
+        <button class="expense-close-btn" onclick="closeExpenseModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        
+        <form id="expense-form">
+            <div class="expense-container">
+                <!-- Title at top of modal body -->
+                <div class="expense-modal-title-section">
+                    <h3 class="expense-modal-title">Add New Expense</h3>
+                </div>
+                
+                <!-- Form Fields -->
+                <div class="expense-form-fields">
+                    <!-- Date Input -->
+                    <div class="expense-form-group">
+                        <label for="expense-date" class="expense-form-label">DATE</label>
+                        <div class="expense-input-wrapper">
+                            <i class="bi bi-calendar3 expense-input-icon"></i>
+                            <input type="date" class="expense-form-input" id="expense-date" name="expense-date" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Amount Input -->
+                    <div class="expense-form-group">
+                        <label for="expense-amount" class="expense-form-label">AMOUNT</label>
+                        <div class="expense-input-wrapper">
+                            <span class="expense-currency-symbol">₹</span>
+                            <input type="number" class="expense-form-input" id="expense-amount" name="expense-amount" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Category Dropdown -->
+                    <div class="expense-form-group">
+                        <label for="expense-category" class="expense-form-label">CATEGORY</label>
+                        <div class="expense-input-wrapper">
+                            <select class="expense-form-select" id="expense-category" name="expense-category" required>
+                                <option value="">Select Category</option>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <i class="bi bi-chevron-down expense-select-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Notes Input -->
+                    <div class="expense-form-group">
+                        <label for="expense-notes" class="expense-form-label">NOTES</label>
+                        <div class="expense-input-wrapper">
+                            <textarea class="expense-form-textarea" id="expense-notes" name="expense-notes" rows="3" placeholder="Add any additional notes..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="expense-submit-section">
+                    <button type="submit" class="expense-submit-btn">
+                        <span>ADD EXPENSE</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Expense Modal -->
+<div class="modal fade" id="editExpenseModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modern-expense-modal">
+            <div class="modal-header modern-modal-header">
+                <button type="button" class="btn-close modern-close-btn" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <form id="edit-expense-form">
+                <div class="modal-body modern-modal-body">
+                                    <!-- Title at top of modal body -->
+                <div class="expense-modal-title-section">
+                    <h3 class="expense-modal-title">Edit Expense</h3>
+                </div>
+                
+                <div class="form-section">
+                        <div class="form-fields-container">
+                            <input type="hidden" id="edit-expense-id" name="expense-id">
+                            
+                            <div class="form-group-modern">
+                                <label for="edit-expense-date" class="form-label-modern">Date</label>
+                                <div class="input-wrapper-modern">
+                                    <div class="input-icon-wrapper">
+                                        <i class="bi bi-calendar3"></i>
+                                    </div>
+                                    <input type="date" class="form-control-modern" id="edit-expense-date" name="expense-date" required>
+                                    <div class="input-focus-border"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-modern">
+                                <label for="edit-expense-amount" class="form-label-modern">Amount</label>
+                                <div class="input-wrapper-modern">
+                                    <div class="currency-amount-group">
+                                        <div class="currency-selector">
+                                            <select class="currency-select-modern" id="edit-currency-select" name="currency-select">
+                                                <option value="₹">₹</option>
+                                                <option value="$">$</option>
+                                                <option value="€">€</option>
+                                            </select>
+                                            <div class="currency-selector-arrow">
+                                                <i class="bi bi-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                        <input type="number" class="form-control-modern amount-input" id="edit-expense-amount" name="expense-amount" step="0.01" min="0" placeholder="0.00" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-modern">
+                                <label for="edit-expense-category" class="form-label-modern">Category</label>
+                                <div class="input-wrapper-modern">
+                                    <div class="input-icon-wrapper">
+                                        <i class="bi bi-tag"></i>
+                                    </div>
+                                    <select class="form-control-modern" id="edit-expense-category" name="expense-category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Food">Food</option>
+                                        <option value="Travel">Travel</option>
+                                        <option value="Shopping">Shopping</option>
+                                        <option value="Bills">Bills</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                    <div class="input-focus-border"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-modern">
+                                <label for="edit-expense-notes" class="form-label-modern">Notes</label>
+                                <div class="input-wrapper-modern">
+                                    <div class="input-icon-wrapper">
+                                        <i class="bi bi-pencil"></i>
+                                    </div>
+                                    <textarea class="form-control-modern" id="edit-expense-notes" name="expense-notes" rows="2" placeholder="Add any additional notes..."></textarea>
+                                    <div class="input-focus-border"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer-enhanced">
+                    <button type="button" class="modal-btn-cancel" data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg"></i>
+                        <span>Cancel</span>
+                    </button>
+                    <button type="submit" class="modal-btn-save">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Update</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal removed: using native confirm -->
+
+
+
+<!-- Currency Settings Modal -->
+<div class="modal fade" id="currencySettingsModal" tabindex="-1" aria-labelledby="currencySettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content modern-expense-modal">
+            <div class="modal-header modern-modal-header">
+                <button type="button" class="btn-close modern-close-btn" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="modal-body modern-modal-body">
+                <!-- Header Banner -->
+                <div class="modal-header-banner">
+                    <div class="modal-header-content">
+                        <div class="modal-header-icon-wrapper">
+                            <i class="bi bi-gear"></i>
+                        </div>
+                        <h5 class="modal-header-title" id="currencySettingsModalLabel">Currency Settings</h5>
+                        <p class="modal-header-subtitle">Configure your preferred currency and exchange rates</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group-modern">
+                            <label for="preferred-currency" class="form-label-modern">Preferred Currency</label>
+                            <div class="input-wrapper-modern">
+                                <select class="form-control modern-form-control" id="preferred-currency">
+                                    <option value="USD">🇺🇸 USD - US Dollar</option>
+                                    <option value="EUR">🇪🇺 EUR - Euro</option>
+                                    <option value="GBP">🇬🇧 GBP - British Pound</option>
+                                    <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                                    <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                                    <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                                    <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+                                    <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                                    <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                                    <option value="BRL">🇧🇷 BRL - Brazilian Real</option>
+                                    <option value="MXN">🇲🇽 MXN - Mexican Peso</option>
+                                    <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+                                    <option value="HKD">🇭🇰 HKD - Hong Kong Dollar</option>
+                                    <option value="NZD">🇳🇿 NZD - New Zealand Dollar</option>
+                                    <option value="SEK">🇸🇪 SEK - Swedish Krona</option>
+                                    <option value="NOK">🇳🇴 NOK - Norwegian Krone</option>
+                                    <option value="DKK">🇩🇰 DKK - Danish Krone</option>
+                                    <option value="PLN">🇵🇱 PLN - Polish Złoty</option>
+                                    <option value="CZK">🇨🇿 CZK - Czech Koruna</option>
+                                    <option value="HUF">🇭🇺 HUF - Hungarian Forint</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <button type="button" class="btn btn-primary modern-btn-primary" id="save-currency-preference">
+                                <div class="btn-content">
+                                    <i class="bi bi-check-lg"></i>
+                                    <span>Save Preference</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="alert alert-info modern-alert">
+                            <i class="bi bi-info-circle"></i>
+                            <span>All expenses will be automatically converted to your preferred currency for display purposes. Original amounts and currencies are preserved in the database.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group-modern">
+                            <label for="exchange-base-currency" class="form-label-modern">Base Currency</label>
+                            <div class="input-wrapper-modern">
+                                <select class="form-control modern-form-control" id="exchange-base-currency">
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="JPY">JPY</option>
+                                    <option value="INR">INR</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-modern">
+                            <button type="button" class="btn btn-outline-info modern-btn-outline" id="refresh-rates-btn">
+                                <div class="btn-content">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                    <span>Refresh Rates</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div id="exchange-rates-display">
+                            <div class="text-center py-3">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading exchange rates...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-warning modern-alert">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <span>Exchange rates are for informational purposes only. For accurate financial calculations, please consult official sources.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer-enhanced">
+                <button type="button" class="modal-btn-cancel" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg"></i>
+                    <span>Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="expense-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong class="me-auto">Info</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+            This is a toast message.
+        </div>
+    </div>
+</div>
+
+<!-- Budget Settings Modal -->
+<div id="budgetModal" class="budget-modal-overlay" style="display: none;">
+    <div class="budget-modal">
+        <!-- Close Button -->
+        <button class="budget-close-btn" onclick="closeBudgetModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        
+        <div class="budget-container">
+            <!-- Header Section -->
+            <div class="budget-header">
+                <div class="budget-header-content">
+                    <i class="bi bi-gear budget-icon"></i>
+                    <h2 class="budget-title">Budget Settings</h2>
+                    <p class="budget-subtitle">Configure your monthly budget and spending alerts</p>
+                </div>
+            </div>
+
+            <!-- Budget Form -->
+            <form id="budget-form" class="budget-form">
+                <!-- Monthly Budget Section -->
+                <div class="budget-section">
+                    <label class="budget-label">MONTHLY BUDGET</label>
+                    <div class="budget-input-wrapper">
+                        <select class="budget-input budget-select" id="budget-currency" name="budget-currency">
+                            <option value="INR" selected>IN INR - Indian Rupee</option>
+                            <option value="USD">US USD - US Dollar</option>
+                            <option value="EUR">EU EUR - Euro</option>
+                            <option value="GBP">GB GBP - British Pound</option>
+                            <option value="JPY">JP JPY - Japanese Yen</option>
+                            <option value="CAD">CA CAD - Canadian Dollar</option>
+                            <option value="AUD">AU AUD - Australian Dollar</option>
+                            <option value="CHF">CH CHF - Swiss Franc</option>
+                            <option value="CNY">CN CNY - Chinese Yuan</option>
+                            <option value="BRL">BR BRL - Brazilian Real</option>
+                        </select>
+                        <i class="bi bi-chevron-down budget-chevron"></i>
+                    </div>
+                </div>
+                
+                <!-- Budget Amount Section -->
+                <div class="budget-section">
+                    <label class="budget-label">BUDGET AMOUNT</label>
+                    <div class="budget-input-wrapper">
+                        <input type="number" class="budget-input" id="monthly-budget" name="monthly-budget" value="1000" placeholder="Enter amount" step="0.01" min="0">
+                    </div>
+                </div>
+                
+                <!-- Warning Threshold Section -->
+                <div class="budget-section">
+                    <label class="budget-label">WARNING THRESHOLD</label>
+                    <div class="budget-input-wrapper">
+                        <input type="number" class="budget-input" id="budget-warning" name="budget-warning" value="80" placeholder="Enter percentage" min="0" max="100">
+                    </div>
+                </div>
+                
+                <!-- Save Button -->
+                <div class="budget-save-section">
+                    <button type="submit" class="budget-save-btn" onclick="handleBudgetSubmit(event)">
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Modal -->
+<div id="profileModal" class="profile-modal-overlay" style="display: none;">
+    <div class="profile-modal">
+        <!-- Close Button -->
+        <button class="profile-close-btn" onclick="closeProfileModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        
+        <div class="profile-container">
+            <!-- Profile Picture Section -->
+            <div class="profile-picture-section">
+                <div class="profile-picture-wrapper">
+                    {% if session.user_avatar %}
+                        <img src="{{ url_for('static', filename=session.user_avatar) }}" alt="Profile Avatar" class="profile-picture" id="profileAvatar">
+                    {% else %}
+                        <div class="profile-picture-placeholder" id="profileAvatarPlaceholder">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    {% endif %}
+                    <button type="button" class="camera-icon-btn" id="changeAvatarBtn" title="Change photo">
+                        <i class="bi bi-camera"></i>
+                    </button>
+                </div>
+                <input type="file" id="avatarFileInput" accept="image/*" class="d-none">
+                
+                <!-- User Info Display -->
+                <div class="user-info">
+                    <div class="user-name" id="profileDisplayName">{{ session.user_name }}</div>
+                    <div class="user-email" id="profileEmail">{{ session.user_email }}</div>
+                </div>
+            </div>
+
+            <!-- Settings Sections -->
+            <div class="settings-sections">
+                <!-- Preferred Currency Section -->
+                <div class="setting-section">
+                    <div class="setting-label">PREFERRED CURRENCY</div>
+                    <div class="currency-select-wrapper">
+                        <select class="currency-select" id="preferredCurrency">
+                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                            <option value="INR" selected>🇮🇳 INR - Indian Rupee</option>
+                            <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                            <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                            <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                            <option value="BRL">🇧🇷 BRL - Brazilian Real</option>
+                        </select>
+                        <i class="bi bi-chevron-down chevron-icon"></i>
+                    </div>
+                </div>
+                
+                <!-- Theme Preference Section -->
+                <div class="setting-section">
+                    <div class="setting-label">THEME PREFERENCE</div>
+                    <div class="theme-options">
+                        <div class="theme-option">
+                            <span class="theme-label">Light Mode</span>
+                            <div class="toggle-switch light-toggle active">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="theme-option">
+                            <span class="theme-label">Dark Mode</span>
+                            <div class="toggle-switch dark-toggle">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logout Button -->
+            <div class="logout-section">
+                <button type="button" class="logout-btn" onclick="logout()">
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+// Function to format and display current date
+function updateCurrentDate() {
+    const now = new Date();
+    const options = { 
+        year: 'numeric', 
+        month: 'long' 
+    };
+    const formattedDate = now.toLocaleDateString('en-US', options);
+    
+    // Update the current month display
+    const currentMonthElement = document.getElementById('current-month');
+    if (currentMonthElement) {
+        currentMonthElement.textContent = formattedDate;
+    }
+}
+
+// Update date when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    updateCurrentDate();
+    
+    // Update date every minute (optional, for real-time updates)
+    setInterval(updateCurrentDate, 60000);
+});
+</script>
+        <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+ 
+        {% endblock %}
+

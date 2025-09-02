@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Expense Tracker Pro{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/transactions.css') }}">
+    
+    <!-- IMMEDIATE THEME DETECTION - Unified theme system -->
+    <script>
+        (function() {
+            console.log('🎨 Immediate theme detection starting...');
+            
+            // Check if this is first time (no preference set)
+            const hasUserPreference = localStorage.getItem('theme-preference') !== null;
+            const userPreference = localStorage.getItem('theme-preference');
+            
+            console.log('🎨 First time user:', !hasUserPreference);
+            console.log('🎨 User preference:', userPreference);
+            
+            // Detect system theme
+            function detectSystemTheme() {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    console.log('🎨 System theme: DARK');
+                    return 'dark';
+                } else {
+                    console.log('🎨 System theme: LIGHT');
+                    return 'light';
+                }
+            }
+            
+            let themeToApply;
+            
+            if (!hasUserPreference) {
+                // FIRST TIME: Always use system theme
+                themeToApply = detectSystemTheme();
+                localStorage.setItem('theme-preference', 'system');
+                console.log('🎨 First time: Using system theme:', themeToApply);
+            } else if (userPreference === 'light') {
+                // MANUAL SELECTION: Light mode
+                themeToApply = 'light';
+                console.log('🎨 Manual selection: LIGHT mode');
+            } else if (userPreference === 'dark') {
+                // MANUAL SELECTION: Dark mode
+                themeToApply = 'dark';
+                console.log('🎨 Manual selection: DARK mode');
+            } else if (userPreference === 'system') {
+                // SYSTEM DEFAULT: Use current system theme
+                themeToApply = detectSystemTheme();
+                console.log('🎨 System default: Using system theme:', themeToApply);
+            } else {
+                // FALLBACK: Use system theme
+                themeToApply = detectSystemTheme();
+                localStorage.setItem('theme-preference', 'system');
+                console.log('🎨 Fallback: Using system theme:', themeToApply);
+            }
+            
+            // Apply the theme immediately using unified system
+            if (themeToApply === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body.classList.add('dark-mode');
+                console.log('🎨 Applied: DARK mode');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.setAttribute('data-theme', 'light');
+                document.body.classList.remove('dark-mode');
+                console.log('🎨 Applied: LIGHT mode');
+            }
+            
+            console.log('🎨 Immediate theme detection completed');
+        })();
+    </script>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                {{ message }}
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        <div class="alert-progress">
+                            <div class="alert-progress-bar"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Auto-dismiss flash messages -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-dismiss flash messages after 5 seconds
+            const flashMessages = document.querySelectorAll('.flash-messages .alert');
+            flashMessages.forEach(function(alert) {
+                setTimeout(function() {
+                    // Add fade-out class for smooth animation
+                    alert.classList.add('fade-out');
+                    
+                    // Use Bootstrap's dismiss functionality if available
+                    const closeButton = alert.querySelector('.btn-close');
+                    if (closeButton && typeof bootstrap !== 'undefined') {
+                        // Use Bootstrap's Alert dismiss method
+                        const bsAlert = new bootstrap.Alert(alert);
+                        bsAlert.close();
+                    } else {
+                        // Fallback: remove after animation
+                        setTimeout(function() {
+                            if (alert.parentNode) {
+                                alert.parentNode.removeChild(alert);
+                            }
+                        }, 500);
+                    }
+                }, 5000); // 5 seconds
+            });
+        });
+    </script>
+</body>
+</html>

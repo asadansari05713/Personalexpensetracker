@@ -1,0 +1,669 @@
+/* Transactions Page Styles - Updated to match Dashboard Design */
+
+/* Back to Dashboard Button in Header */
+.back-to-dashboard-btn-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.back-to-dashboard-btn-header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+/* Dashboard Actions Modern - For Export Buttons */
+.dashboard-actions-modern {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+    position: absolute;
+    top: 50%;
+    right: 2.5rem;
+    transform: translateY(-50%);
+}
+
+/* Smart Search Body - Transactions Specific */
+.smart-search-body {
+    padding: 2rem;
+    background: var(--bg-card);
+    border-radius: 0 0 20px 20px;
+}
+
+/* Search and Filters Container - Updated for Smart Search */
+.search-filters-container {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.search-filters-container .form-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Enhanced Input Styles - Matching Dashboard */
+.enhanced-search-input,
+.enhanced-select,
+.enhanced-input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.enhanced-search-input:focus,
+.enhanced-select:focus,
+.enhanced-input:focus {
+    background: var(--bg-input);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    color: var(--text-primary);
+}
+
+.enhanced-search-input:hover,
+.enhanced-select:hover,
+.enhanced-input:hover {
+    background: var(--bg-input);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+}
+
+.enhanced-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.enhanced-btn {
+    border-radius: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.enhanced-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Advanced Filters - Horizontal Layout */
+#advanced-transactions-filters {
+    display: none !important;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+    margin-top: 15px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+#advanced-transactions-filters.show {
+    display: flex !important;
+}
+
+.advanced-filter-item {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0 !important;
+}
+
+/* Export Buttons - Updated for Smart Search */
+.export-buttons-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.export-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.export-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.export-btn:hover::before {
+    left: 100%;
+}
+
+.export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.export-btn:active {
+    transform: translateY(0);
+}
+
+/* CSV Export Button */
+.export-btn-csv {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.export-btn-csv:hover {
+    background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+}
+
+/* PDF Export Button */
+.export-btn-pdf {
+    background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+}
+
+.export-btn-pdf:hover {
+    background: linear-gradient(135deg, #c82333 0%, #e55a00 100%);
+}
+
+/* Excel Export Button */
+.export-btn-excel {
+    background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+}
+
+.export-btn-excel:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #520dc2 100%);
+}
+
+/* Google Sheets Export Button */
+.export-btn-google {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+}
+
+.export-btn-google:hover {
+    background: linear-gradient(135deg, #e0a800 0%, #e55a00 100%);
+}
+
+/* Modern Table - Updated for Smart Search */
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+}
+
+.modern-table thead th {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #7c2d6d 100%);
+    color: #f8fafc;
+    font-weight: 700;
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Column width specifications for better proportions */
+.modern-table th:nth-child(1) { /* Date */
+    width: 15%;
+    min-width: 120px;
+}
+
+.modern-table th:nth-child(2) { /* Time */
+    width: 12%;
+    min-width: 100px;
+}
+
+.modern-table th:nth-child(3) { /* Category */
+    width: 18%;
+    min-width: 140px;
+}
+
+.modern-table th:nth-child(4) { /* Amount */
+    width: 15%;
+    min-width: 120px;
+}
+
+.modern-table th:nth-child(5) { /* Notes */
+    width: 25%;
+    min-width: 200px;
+}
+
+.modern-table th:nth-child(6) { /* Actions */
+    width: 15%;
+    min-width: 120px;
+}
+
+.modern-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.modern-table tbody tr:nth-child(even) {
+    background: var(--bg-secondary);
+}
+
+.modern-table tbody tr:nth-child(odd) {
+    background: var(--bg-card);
+}
+
+.modern-table tbody tr:hover {
+    background: var(--bg-input);
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.modern-table tbody td {
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+    color: var(--text-primary) !important;
+    font-weight: 500;
+    text-align: center;
+}
+
+.modern-table .badge {
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Table Data Visibility - Ensure all text is visible */
+.modern-table .category-badge {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.modern-table .amount-value {
+    color: #ef4444 !important;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(239, 68, 68, 0.2);
+}
+
+.modern-table .notes-text {
+    color: var(--text-secondary) !important;
+    font-weight: 400;
+}
+
+.modern-table .date-value {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+}
+
+.modern-table .date-day {
+    color: var(--text-muted) !important;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* Action buttons in table */
+.modern-table .btn-outline-primary {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+    background: transparent !important;
+}
+
+.modern-table .btn-outline-primary:hover {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+.modern-table .btn-outline-danger {
+    border-color: var(--danger-color) !important;
+    color: var(--danger-color) !important;
+    background: transparent !important;
+}
+
+.modern-table .btn-outline-danger:hover {
+    background: var(--danger-color) !important;
+    border-color: var(--danger-color) !important;
+    color: #ffffff !important;
+}
+
+/* Pagination Styles - Enhanced Design */
+.transactions-pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.3px;
+}
+
+.pagination-info::before {
+    content: '📋';
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 40px;
+}
+
+.pagination-controls .btn {
+    border-radius: 8px;
+    padding: 14px 24px;
+    border: none;
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.pagination-controls .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.pagination-controls .btn:hover::before {
+    left: 100%;
+}
+
+.pagination-controls .btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    transform: translateY(-0.5px);
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+}
+
+.pagination-controls .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+    box-shadow: 0 2px 8px rgba(100, 116, 139, 0.2);
+}
+
+.pagination-controls .btn:disabled:hover {
+    transform: none;
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+    box-shadow: 0 2px 8px rgba(100, 116, 139, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .export-buttons-container {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .export-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .export-btn span {
+        display: none;
+    }
+    
+    .export-btn i {
+        font-size: 16px;
+    }
+    
+    .transactions-pagination-container {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+    
+    .pagination-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-left: 0;
+    }
+    
+    .modern-table {
+        font-size: 14px;
+    }
+    
+    .modern-table thead th,
+    .modern-table tbody td {
+        padding: 12px 8px;
+    }
+    
+    .modern-table th:nth-child(2) { /* Time */
+        min-width: 80px;
+    }
+    
+    .modern-table th:nth-child(5) { /* Notes */
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .modern-table th,
+    .modern-table td {
+        padding: 16px 12px;
+        font-size: 13px;
+    }
+    
+    .modern-table th:nth-child(5) { /* Notes */
+        min-width: 150px;
+    }
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .smart-search-body {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .search-filters-container {
+    background: var(--bg-secondary) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .modern-table {
+    background: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .modern-table tbody tr:nth-child(even) {
+    background: var(--bg-secondary) !important;
+}
+
+[data-theme="dark"] .modern-table tbody tr:nth-child(odd) {
+    background: var(--bg-card) !important;
+}
+
+[data-theme="dark"] .modern-table tbody tr:hover {
+    background: var(--bg-input) !important;
+}
+
+[data-theme="dark"] .modern-table tbody td {
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .modern-table .notes-text {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .modern-table .date-day {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .transactions-pagination-container {
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .pagination-info {
+    color: var(--text-secondary) !important;
+}
+
+/* =========================
+   Transactions Page Tweaks
+   ========================= */
+
+/* Compact table and sticky header */
+.transactions-page .table-responsive {
+    max-height: 65vh;
+    overflow: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+}
+
+.transactions-page .modern-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.transactions-page .modern-table thead th,
+.transactions-page .modern-table tbody td {
+    padding: 10px 12px;
+}
+
+.transactions-page .modern-table tbody tr {
+    height: 44px;
+}
+
+/* Subtle hover (no transform) */
+.transactions-page .modern-table tbody tr:hover {
+    background: rgba(99, 102, 241, 0.06);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Category alignment */
+.transactions-page .category-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.transactions-page .category-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+}
+
+.transactions-page .category-text {
+    line-height: 1;
+}
+
+/* Consistent action buttons */
+.transactions-page .btn-group .btn {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 10px;
+    transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.transactions-page .btn-group .btn:hover {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+    transform: translateY(-1px);
+}
+
+/* Smaller header height */
+.transactions-page .smart-search-header {
+    padding: 0.75rem 1rem;
+}
+
+/* Search/filter subtle card spacing */
+.transactions-page .search-filters-container {
+    margin-bottom: 12px;
+    padding: 12px 16px;
+}
+
+/* Summary bar */
+.transactions-summary-bar {
+    display: flex;
+    gap: 20px;
+    padding: 10px 12px;
+    margin: 10px 0 6px 0;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.transactions-summary-bar .summary-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transactions-summary-bar .summary-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.transactions-summary-bar .summary-value {
+    font-size: 15px;
+    font-weight: 600;
+}

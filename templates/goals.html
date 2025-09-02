@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Goals - Expense Tracker Pro{% endblock %}
+
+{% block content %}
+<div id="main-content" class="main-content goals-page">
+    <header class="premium-header">
+        <div class="header-container">
+            <div class="brand-section">
+                <div class="brand-logo-premium">
+                    <div class="logo-icon-glow">
+                        <div class="logo-glow-effect"></div>
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <div class="brand-text-premium">
+                        <h1 class="brand-title-gradient">Goals</h1>
+                        <span class="brand-subtitle-premium">Save with purpose</span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-section">
+                <button class="btn btn-primary modern-btn-primary" id="create-goal-btn">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Create Goal</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="smart-search-card mb-4">
+        <div class="smart-search-header">
+            <div class="search-header-content">
+                <div class="search-title-section">
+                    <div class="search-icon-wrapper">
+                        <i class="bi bi-card-checklist"></i>
+                    </div>
+                    <div class="search-title">
+                        <h5 class="mb-0">Your Saving Goals</h5>
+                        <p class="search-subtitle mb-0">Create targets, track progress, and stay motivated</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="smart-search-body">
+            <div class="row g-3" id="goals-container"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/goals.js') }}"></script>
+{% endblock %}
+
+

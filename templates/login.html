@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Expense Tracker Pro{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <!-- Animated Background -->
+    <div class="auth-aurora" aria-hidden="true">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="auth-bg-dots"></div>
+    </div>
+
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-logo">
+                <i class="bi bi-wallet2"></i>
+                <h1>Expense Tracker Pro</h1>
+            </div>
+            <p class="login-subtitle">Sign in to manage your expenses</p>
+        </div>
+
+        <form method="POST" class="login-form">
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    <i class="bi bi-envelope"></i> Email Address
+                </label>
+                <input type="email" 
+                       class="form-control" 
+                       id="email" 
+                       name="email" 
+                       required 
+                       placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    <i class="bi bi-lock"></i> Password
+                </label>
+                <input type="password" 
+                       class="form-control" 
+                       id="password" 
+                       name="password" 
+                       required 
+                       placeholder="Enter your password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-login">
+                <i class="bi bi-box-arrow-in-right"></i> Sign In
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account? 
+                <a href="{{ url_for('signup') }}" class="link-primary">Sign up here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+    padding: 20px;
+    transition: background 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    animation: slideUp 0.6s ease-out;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    position: relative;
+    z-index: 2;
+}
+
+/* Dark mode styles for login page */
+.dark-mode .login-container {
+    background: linear-gradient(135deg, #0b1220 0%, #111827 100%);
+}
+
+.dark-mode .login-card {
+    background: #1e1e1e;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+}
+
+.dark-mode .login-logo h1 {
+    color: #ffffff;
+}
+
+.dark-mode .login-subtitle {
+    color: #adb5bd;
+}
+
+.dark-mode .form-label {
+    color: #ffffff;
+}
+
+.dark-mode .form-control {
+    background-color: #2a2a2a;
+    border-color: #404040;
+    color: #ffffff;
+}
+
+.dark-mode .form-control:focus {
+    background-color: #2a2a2a;
+    border-color: #667eea;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.dark-mode .form-control::placeholder {
+    color: #6c757d;
+}
+
+.dark-mode .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.dark-mode .btn-primary:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.dark-mode .link-primary {
+    color: #667eea;
+}
+
+.dark-mode .link-primary:hover {
+    color: #5a6fd8;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.login-logo i {
+    font-size: 2.5rem;
+    color: #667eea;
+    filter: drop-shadow(0 8px 24px rgba(102, 126, 234, 0.35));
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+.login-logo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.login-subtitle {
+    color: #666;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.form-label i {
+    color: #667eea;
+}
+
+.form-control {
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e5e9;
+}
+
+.login-footer p {
+    margin: 0;
+    color: #666;
+}
+
+.link-primary {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link-primary:hover {
+    text-decoration: underline;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated background: aurora and dots */
+.auth-aurora {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.auth-bg-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.aurora {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    filter: blur(40px);
+    opacity: 0.55;
+    transform: translate(-50%, -50%);
+    animation: auroraMove 16s ease-in-out infinite;
+    border-radius: 50%;
+}
+
+.aurora-1 { top: 20%; left: 15%; background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.7), rgba(139,92,246,0.35), transparent 70%); animation-delay: 0s; }
+.aurora-2 { top: 80%; left: 85%; background: radial-gradient(circle at 70% 70%, rgba(56,189,248,0.6), rgba(99,102,241,0.35), transparent 70%); animation-delay: 4s; }
+.aurora-3 { top: 50%; left: 50%; background: radial-gradient(circle at 50% 50%, rgba(59,130,246,0.6), rgba(236,72,153,0.3), transparent 70%); animation-delay: 8s; }
+
+.dark-mode .aurora-1 { background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.6), rgba(29,78,216,0.35), transparent 70%); }
+.dark-mode .aurora-2 { background: radial-gradient(circle at 70% 70%, rgba(16,185,129,0.45), rgba(59,130,246,0.3), transparent 70%); }
+.dark-mode .aurora-3 { background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0.55), rgba(139,92,246,0.35), transparent 70%); }
+
+@keyframes auroraMove {
+    0%   { transform: translate(-50%, -50%) scale(1); }
+    25%  { transform: translate(-45%, -55%) scale(1.05); }
+    50%  { transform: translate(-52%, -48%) scale(1.02); }
+    75%  { transform: translate(-48%, -45%) scale(1.06); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { filter: drop-shadow(0 8px 24px rgba(102, 126, 234, 0.35)); }
+    50%      { filter: drop-shadow(0 10px 30px rgba(102, 126, 234, 0.5)); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .login-card { animation: none; }
+    .aurora { animation: none; }
+    .login-logo i { animation: none; }
+}
+
+/* Flash Messages */
+.flash-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 400px;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    .login-logo h1 {
+        font-size: 1.5rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/theme-detection.js') }}"></script>
+{% endblock %}
